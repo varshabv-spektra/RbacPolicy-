@@ -2,39 +2,60 @@
   "if": {
     "anyOf": [
       {
-        "not": {
-          "anyOf": [
-            { "field": "type", "like": "Microsoft.Compute/disks/*" },
-            { "field": "type", "like": "Microsoft.Compute/virtualMachines/*" },
-            { "field": "type", "like": "Microsoft.Compute/virtualMachines/extensions/*" },
-            { "field": "type", "like": "Microsoft.ContainerInstance/containerGroups/*" },
-            { "field": "type", "like": "Microsoft.EventGrid/systemTopics/*" },
-            { "field": "type", "like": "Microsoft.HorizonDB/clusters/*" },
-            { "field": "type", "like": "Microsoft.HorizonDB/parameterGroups/*" },
-            { "field": "type", "like": "Microsoft.Network/networkInterfaces/*" },
-            { "field": "type", "like": "Microsoft.Network/networkSecurityGroups/*" },
-            { "field": "type", "like": "Microsoft.Network/networkWatchers/*" },
-            { "field": "type", "like": "Microsoft.Network/publicIPAddresses/*" },
-            { "field": "type", "like": "Microsoft.Network/virtualNetworks/*" },
-            {
-              "field": "type",
-              "in": [
-                "Microsoft.Compute/disks",
-                "Microsoft.Compute/virtualMachines",
-                "Microsoft.Compute/virtualMachines/extensions",
-                "Microsoft.ContainerInstance/containerGroups",
-                "Microsoft.EventGrid/systemTopics",
-                "Microsoft.HorizonDB/clusters",
-                "Microsoft.HorizonDB/parameterGroups",
-                "Microsoft.Network/networkInterfaces",
-                "Microsoft.Network/networkSecurityGroups",
-                "Microsoft.Network/networkWatchers",
-                "Microsoft.Network/publicIPAddresses",
-                "Microsoft.Network/virtualNetworks"
+        "allOf": [
+          { "field": "type", "notEquals": "Microsoft.Resources/subscriptions/resourceGroups" },
+          { "field": "type", "notLike": "Microsoft.Resources/deployments*" },
+          { "field": "type", "notLike": "Microsoft.Authorization/*" },
+          {
+            "not": {
+              "anyOf": [
+                { "field": "type", "like": "Microsoft.Compute/disks/*" },
+                { "field": "type", "like": "Microsoft.Compute/virtualMachines/*" },
+                { "field": "type", "like": "Microsoft.Compute/virtualMachines/extensions/*" },
+                { "field": "type", "like": "Microsoft.ContainerInstance/containerGroups/*" },
+                { "field": "type", "like": "Microsoft.EventGrid/systemTopics/*" },
+                { "field": "type", "like": "Microsoft.HorizonDB/clusters/*" },
+                { "field": "type", "like": "Microsoft.HorizonDB/parameterGroups/*" },
+                { "field": "type", "like": "Microsoft.Network/networkInterfaces/*" },
+                { "field": "type", "like": "Microsoft.Network/networkSecurityGroups/*" },
+                { "field": "type", "like": "Microsoft.Network/networkWatchers/*" },
+                { "field": "type", "like": "Microsoft.Network/publicIPAddresses/*" },
+                { "field": "type", "like": "Microsoft.Network/virtualNetworks/*" },
+                {
+                  "field": "type",
+                  "in": [
+                    "Microsoft.Compute/disks",
+                    "Microsoft.Compute/virtualMachines",
+                    "Microsoft.Compute/virtualMachines/extensions",
+                    "Microsoft.ContainerInstance/containerGroups",
+                    "Microsoft.EventGrid/systemTopics",
+                    "Microsoft.HorizonDB/clusters",
+                    "Microsoft.HorizonDB/parameterGroups",
+                    "Microsoft.Network/networkInterfaces",
+                    "Microsoft.Network/networkSecurityGroups",
+                    "Microsoft.Network/networkWatchers",
+                    "Microsoft.Network/publicIPAddresses",
+                    "Microsoft.Network/virtualNetworks"
+                  ]
+                }
               ]
             }
-          ]
-        }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          { "field": "type", "equals": "Microsoft.Resources/subscriptions/resourceGroups" },
+          {
+            "field": "name",
+            "notIn": [
+              "Cloudlabs-ACI-2513193-labvm-2513193-cs261fc0",
+              "HorizonDB-RG",
+              "lab-vm",
+              "NetworkWatcherRG"
+            ]
+          }
+        ]
       },
       {
         "allOf": [
